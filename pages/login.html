@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول | ECS</title>
+    <link rel="icon" href="../images/logo.ico">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/chatbot.css">
+    <link rel="stylesheet" href="../css/enhancements.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+    <!-- Background Effects -->
+    <div class="bg-wrapper">
+        <div class="stars"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="../images/logo.ico" alt="ECS">
+                <div class="logo-txt">
+                    <span class="main-logo">ECS</span>
+                    <span class="sub-logo">Engineering & Surveying</span>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="../index.html">الرئيسية</a></li>
+                <li><a href="../index.html#services">خدماتنا</a></li>
+                <li><a href="courses.html">الكورسات</a></li>
+                <li><a href="software.html">البرامج</a></li>
+                <li><a href="login.html" class="login-pill">دخول الأعضاء</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Login Section -->
+    <div class="auth-container">
+        <div class="auth-box">
+            <div style="text-align: center; margin-bottom: 30px;">
+                <img src="../images/logo.ico" alt="ECS" style="width: 80px; filter: drop-shadow(0 0 10px var(--cyan));">
+            </div>
+            
+            <h2>تسجيل الدخول</h2>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>البريد الإلكتروني</label>
+                    <input type="email" id="email" placeholder="أدخل بريدك الإلكتروني" required>
+                </div>
+
+                <div class="form-group">
+                    <label>كلمة المرور</label>
+                    <input type="password" id="password" placeholder="أدخل كلمة المرور" required>
+                </div>
+
+                <div class="form-group" style="display: flex; justify-content: space-between; align-items: center;">
+                    <label style="margin: 0;">
+                        <input type="checkbox" style="width: auto; margin-left: 5px;">
+                        تذكرني
+                    </label>
+                    <a href="#" style="color: var(--cyan); text-decoration: none;">نسيت كلمة المرور؟</a>
+                </div>
+
+                <button type="submit" class="auth-submit">دخول</button>
+
+                <div class="auth-links">
+                    <p>ليس لديك حساب؟ <a href="signup.html">سجل الآن</a></p>
+                </div>
+            </form>
+
+            <div style="margin-top: 30px; padding-top: 30px; border-top: 1px solid rgba(6, 182, 212, 0.2);">
+                <p style="text-align: center; color: #94a3b8; margin-bottom: 15px;">أو سجل الدخول باستخدام</p>
+                <div style="display: flex; gap: 10px; justify-content: center;">
+                    <button style="flex: 1; padding: 12px; background: #1877f2; border: none; color: white; border-radius: 8px; cursor: pointer; font-family: 'Cairo', sans-serif;">
+                        <i class="fab fa-facebook-f"></i> Facebook
+                    </button>
+                    <button style="flex: 1; padding: 12px; background: #db4437; border: none; color: white; border-radius: 8px; cursor: pointer; font-family: 'Cairo', sans-serif;">
+                        <i class="fab fa-google"></i> Google
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Database Script -->
+    <script src="../js/database.js"></script>
+    
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            // Check for admin credentials
+            if(email === 'anas@gmail.com' && password === '2005') {
+                // Store admin session
+                sessionStorage.setItem('isAdmin', 'true');
+                sessionStorage.setItem('adminEmail', email);
+                sessionStorage.setItem('userName', 'Admin');
+                alert('مرحباً Admin! جاري الانتقال إلى لوحة التحكم...');
+                window.location.href = 'admin-dashboard.html';
+            }
+            // Check database for regular user
+            else {
+                const user = db.authenticateUser(email, password);
+                if(user) {
+                    sessionStorage.setItem('isLoggedIn', 'true');
+                    sessionStorage.setItem('userId', user.id);
+                    sessionStorage.setItem('userEmail', user.email);
+                    sessionStorage.setItem('userName', user.fullname);
+                    alert(`تم تسجيل الدخول بنجاح!\nمرحباً بك ${user.fullname}`);
+                    window.location.href = '../index.html';
+                } else {
+                    alert('البريد الإلكتروني أو كلمة المرور غير صحيحة!');
+                }
+            }
+        });
+    </script>
+
+    <!-- Chatbot Script -->
+    <div class="scroll-top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script src="../js/chatbot.js"></script>
+    <script src="../js/enhancements.js"></script>
+    <script src="../js/mobile-menu.js"></script>
+</body>
+</html>
